@@ -3,7 +3,7 @@ RabbitMQ allows messages to be sent from a client to any client listening to the
 ## Why is it Useful?
 Cloud Servers. 'nuff said. Cloud servers need a way to communicate to one-another sometimes, RabbitMQ is a way to do that.
 
-# What do I need to make it work?
+## What do I need to make it work?
 1. A [RabbitMQ Server](http://www.rabbitmq.com/download.html)
 2. The RabbitMQ Client jar, locates in this [.zip archive](). Once downloaded, put the `rabbitmq-client.jar` file in the `<plugins/TacoAPI/lib>` folder (do **not** rename the jar). If the folder doesn't exist, create it.
 3. Edit the `rabbitmq.host` key in TacoAPI's config. (default is localhost)
