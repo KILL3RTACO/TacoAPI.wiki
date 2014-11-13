@@ -20,4 +20,4 @@ If you want to use bits and pieces of TacoAPI in your own project, Bukkit or oth
 * Unless you know for sure there won't be a namespace issue (for instance, if it's not a Bukkit plugin), then make sure the packages are renamed so there won't be any conflict.
 * Make sure you now the dependencies of some of the classes. For instance, TacoSerialization uses the `org.json` package for JSON, not `json-simple`.
 * Credit me somehow :heart: Even if it's as simple as "This plugin/project uses part of TacoAPI by KILL3RTACO", or something similar.
-* And finally, use it responsibly. This collection of utilities was not designed to aid in creating malicious programming.
+* And finally, use it responsibly. This collection of utilities was not designed to aid in the creation of malicious software.
