@@ -4,11 +4,11 @@ Please note that while there isn't any code available in the repository at the m
 
 #Features
 Some notable features of TacoAPI include (but are not limited to):
-* Command Handling
-* Tab Completion for Command Handling [Bukkit only]
-* Some RabbitMQ integration to run commands cross-server
-* Custom Inventory Menus (like that of the CreateYourOwnMenus plugin) [Bukkit only]
-* Abstracted MySQL Database interface
+* [Command-Handling](Command Handling)
+* [https://github.com/KILL3RTACO/TacoAPI/wiki/Command-Handling#tab-completion](Tab Completion) for Command Handling [Bukkit only]
+* [https://github.com/KILL3RTACO/TacoAPI/wiki/Command-Handling-with-RabbitMQ](Some RabbitMQ integration) to run commands cross-server
+* [https://github.com/KILL3RTACO/TacoAPI/wiki/InventoryMenus](Custom Inventory Menus) (like that of the CreateYourOwnMenus plugin) [Bukkit only]
+* [https://github.com/KILL3RTACO/TacoAPI/wiki/Databasing-with-MySQL](Abstracted MySQL Database interface)
 * Pagination
 * PageViewers (uses Pagination)
 * Built-in TacoSerialization [Bukkit only]
