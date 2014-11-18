@@ -14,7 +14,7 @@ Some notable features of TacoAPI include (but are not limited to):
 * Built-in TacoSerialization [Bukkit only]
 * Built-in [TBukkit](TBukkit)
 
-Note that some features, like the database api and command handling core, can be used outside of Bukkit plugins 
+Note that a lot of features/packages can be used outside of Bukkit. In fact, any package or class not within `com.kill3rtaco.api.bukkit` (with a few exceptions) can be used outside of plugins. There are also packages and classes within `com.kill3rtaco.api.bukkit` that extend the functionality of the core API to fit in with the Bukkit interface.
 
 If you want to use bits and pieces of TacoAPI in your own project, Bukkit or otherwise, that's fine, but I have a few rules:
 * Unless you know for sure there won't be a namespace issue (for instance, if it's not a Bukkit plugin), then make sure the packages are renamed so there won't be any conflict.
