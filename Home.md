@@ -12,7 +12,7 @@ Some notable features of TacoAPI include (but are not limited to):
 * Pagination
 * PageViewers (uses Pagination)
 * Built-in TacoSerialization [Bukkit only]
-* Built-in TBukkit
+* Built-in [TBukkit](TBukkit)
 
 Note that some features, like the database api and command handling core, can be used outside of Bukkit plugins 
 
