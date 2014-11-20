@@ -9,7 +9,7 @@ Well, in truth there aren't really any, unless you look at it from a bigger scal
 * There isn't support for Map Sequences (well, kinda. You have to get the list and do the casting yourself, which takes time). If you don't know what a sequence (list) of maps (nodes) looks like, here is an example: (it translates to `List<Map<String, Object>>` in Java)
 
 
-```plain
+```yml
 people: 
   - first: Burnie
     last: Burns
