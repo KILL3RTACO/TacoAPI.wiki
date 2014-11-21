@@ -78,7 +78,7 @@ Method 1:
 ```java
 YamlDocument doc = new YamlDocument();
 doc.options().saveDefaults = false;
-``
+```
 
 Method 2:
 ```java
