@@ -88,4 +88,90 @@ options.saveDefaults = false;
 doc.setOptions(options);
 ```
 
+# YAML Nodes
+A **node** in YAML, in lamen terms, is the "thing before the colon". For example in the document:
+
+```yml
+think:
+  with: portals
+  geek: Overlords
+```
+
+There are three (`3`) nodes, the root node, `think`, and its two child nodes `with` and `geek`.
+
+Nodes can have a variety of different values. On such value that sets this system apart from others is the support for Collections (I'm not saying other system don't, just that it can take a while to do all the required casting). A collection is a list of maps, the equivalent to `List<Map<String, Object>>` in Java.
+
+## Node Paths
+Every node has a name; in the example above, those names were `think`, `with`, and `geek`. The path of a node can be determined with the following pseudo-code:
+
+```plain
+if(root)
+    return name;
+else
+    return parent.getPath() + "." + name;
+```
+
+Where every node name is separated by a period (`.`). Therefore, in the example above, the path to `geek` would be `think.geek`. In Collections, the syntax is similar to the names of `.class` files when there are nested classes (i.e. `MyClass$1.class` or `MyClass$MyNestedClass.class`). Take this collection for example:
+
+```yml
+rooster_teeth:
+  divisions:
+  - name: RT Podcast
+    cast:
+    - name: Gus Sorola
+      roles:
+      - Ad Reader
+      - Producer
+   - name: Burnie Burns
+   - name: Gavin Free
+     roles:
+     - Local British Person
+  - name: Achievement Hunter
+    cast:
+    - name: Geoff Ramsey
+      roles:
+      - Gent
+      - Boss
+    - name: Ray Narvaez Jr
+      roles:
+      - Lad
+      - Local Best-Person-At-Video-Games
+# etc, etc
+```
+
+Because collections aren't just lists, we need some way to determine the location of the nodes within the collection. This done by using a `$` to determine the index in the list. For instance, the value at `rooster_teeth.divisions.$0.name` is `RT Podcast`.
+
+**Note**: *You cannot get the value of node within a collection using the `$` selector via getNode(). You should also refrain from naming a node to have a dollar sign to prevent confusion*
+
+# YamlCollections
+A `YamlCollection` is essentially a `List<Map<String, Object>>`. However, to make collections more manageable, they have been simplified into two classes: `YamlCollection` and `YamlCollectionEntry`. A `YamlCollection`, if you haven't already guessed, is a list of `YamlCollectionEntry`s.
+
+Java:
+```java
+YamlDocument myDocument = new YamlDocument();
+YamlCollection myCollection = new YamlCollection();
+myDocument.set("gels", myCollection);
+YamlCollectionEntry blueGel = myCollection.newEntry();
+blueGel.set("color", "blue");
+blueGel.set("property", "moreJump");
+YamlCollectionEntry orangeGel = myCollection.newEntry();
+orangeGel.set("color", "orange");
+orangeGel.set("property", "moreSpeed");
+YamlCollectionEntry whiteGel = myCollection.newEntry();
+whiteGel.set("color", "white");
+whiteGel.set("property", "morePortalSpace");
+```
+
+When saved, this is the resulting document:
+
+```yml
+gels:
+  - color: blue
+    property: moreJump
+  - color: orange
+    property: moreSpeed
+  - color: white
+    property: morePortalSpace
+```
+
 //TODO: explanation of features + code
