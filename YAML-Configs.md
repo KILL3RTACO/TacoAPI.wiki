@@ -205,3 +205,60 @@ true
 true
 false
 ```
+
+# For Bukkit
+TacoAPI for Bukkit includes a class called `BukkitYamlDocument`, which has a few extra methods to get `Location`s, `Color`s, and simple `ItemStack`s. (A simple ItemStack is an ItemStack with no ItemMeta set). 
+
+## Extreme Leniency
+*Extreme Leniency* goes even further with a `BukkitYamlDocument`. Objects can be saved in a compact or expanded format. The compact format saves the object in a singular string, while the expanded format uses nodes to save specific values.
+
+Java:
+```java
+YamlDocument document = new YamlDocument();
+
+document.set("itemstack.compact", new ItemStack(Material.STONE, 1), SaveType.COMPACT);
+document.set("itemstack.expanded", new ItemStack(Material.STONE, 1), SaveType.EXPANDED);
+document.setComment("itemstack", "ItemStack - Stone");
+
+document.set("color.compact", Color.WHITE, SaveType.COMPACT);
+document.set("color.expanded", Color.WHITE, SaveType.EXPANDED);
+document.setComment("color", "Color - White");
+
+document.set("location.compact", new Location(null, 33, 0, 6, (float) 0, (float) 90), SaveType.COMPACT);
+document.set("location.expanded", new Location(null, 33, 0, 6, (float) 0, (float) 90), SaveType.EXPANDED);
+document.set("location", "Location - 33, 0, 6, yaw: 0, pitch: 90");
+```
+
+When the document is saved, it will look this:
+
+YAML:
+```yml
+
+# ItemStack - Stone
+itemstack
+  compact: 1:0 1
+  expanded:
+    id: 1
+    damage: 0
+    amount: 1
+
+# Color - White
+color
+  compact: 0xFFFFFF
+  expanded:
+    r: 255
+    g: 255
+    b: 255
+
+#Location - 33, 0, 6, yaw: 0, pitch: 90
+location
+  compact: 33 0 6 0 90
+  expanded:
+    x: 33
+    y: 0
+    z: 6
+    yaw: 0
+    pitch: 90
+```
+
+Colors can only be retrieved if they are an `int`, but they can also be retrieved if the value of the node is a string following the format `{RED} {GREEN} {BLUE}` with each parameter being an integer.
