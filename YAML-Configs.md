@@ -151,12 +151,15 @@ Java:
 YamlDocument myDocument = new YamlDocument();
 YamlCollection myCollection = new YamlCollection();
 myDocument.set("gels", myCollection);
+
 YamlCollectionEntry blueGel = myCollection.newEntry();
 blueGel.set("color", "blue");
 blueGel.set("property", "moreJump");
+
 YamlCollectionEntry orangeGel = myCollection.newEntry();
 orangeGel.set("color", "orange");
 orangeGel.set("property", "moreSpeed");
+
 YamlCollectionEntry whiteGel = myCollection.newEntry();
 whiteGel.set("color", "white");
 whiteGel.set("property", "morePortalSpace");
@@ -174,4 +177,31 @@ gels:
     property: morePortalSpace
 ```
 
-//TODO: explanation of features + code
+# Extreme Leniency
+Extreme Leniency is the term I use to describe the behavior of a `YamlDocument` converting object to the appropriate value. For instance, because `int`s can be converted to `double`s and vice-versa, there is no `isInt()` or `isDouble()` method. Rather, there is `isNumber()`. It also possible for numbers to be converted from a hexadecimal string. If the document sees that a string follows the [RegEx](http://en.wikipedia.org/wiki/Regular_expression) `0x[0-9a-fA-F]+` (the same pattern used in Java), then the string can be converted to an integer. For example, if the value of a node is the string `0xFF`, then it can be converted to the int `255`.
+
+There's also no `isString()` or `isBoolean()` methods. This is because these methods would always return true, therefore it is redundant to include them. All values are technically Strings, and all values can be converted to a boolean. The latter may seem odd, so I'll explain. Booleans are essentially a string, a string that doesn't equal `"true"` is false. Because all values are strings, all values can then be converted to a boolean. The `trueSynonyms` variable in `YamlDocumentOptions` can be used to set synonyms for true, if the string value of a node equals (ignoring case) `"true"` or any value in the `trueSynonyms` array, then the result is `true`:
+
+Java:
+```java
+YamlDocument myDocument = new YamlDocument();
+myDocument.options().trueSynonyms = new String[]{"yes", "allow"}
+
+myDocument.set("test1", true)
+myDocument.set("test2", "YES");
+myDocument.set("test3", "allow");
+myDocument.set("test4", "always");
+
+System.out.println(myDocument.getBoolean("test1"));
+System.out.println(myDocument.getBoolean("test2"));
+System.out.println(myDocument.getBoolean("test3"));
+System.out.println(myDocument.getBoolean("test4"));
+```
+
+Output:
+```plain
+true
+true
+true
+false
+```
