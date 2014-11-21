@@ -31,7 +31,7 @@ Like most packages in TacoAPI, it is meant to be standalone (in the sense that n
 * Support for YAML Collections
 * Extremely lenient casting and parsing of values
 * Ability to load and render YAML data
-* Support for [YAML-Schema-Validation](schema validation) simliar to 
+* Support for [schema validation](YAML-Schema-Validation) simliar to 
 [Kwalify](http://www.kuwata-lab.com/kwalify/ruby/users-guide.01.html#schema)
 
 //TODO: explanation of features + code
