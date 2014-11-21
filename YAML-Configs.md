@@ -34,4 +34,42 @@ Like most packages in TacoAPI, it is meant to be standalone (in the sense that n
 * Support for [schema validation](YAML-Schema-Validation) simliar to 
 [Kwalify](http://www.kuwata-lab.com/kwalify/ruby/users-guide.01.html#schema)
 
+# YAML Documents
+A YAML document is a document with YAML syntax. It is represented by the class `YamlDocument`.
+
+## Deviation from SnakeYAML
+`YamlDocument`s are the same as `Map`s, essentially. Therefore, values **must** be attached to nodes. This document, for example, would be properly parsed by SnakeYAML but wouldn't be valid for a `YamlDocument`:
+
+```yml
+- chocolate chip
+- peanut butter
+- oatmeal
+```
+
+A workaround for this is to simple attach the list to a node:
+
+```yml
+cookie_types:
+  - chocolate chip
+  - peanut butter
+  - oatmeal
+```
+
+## Loading a YamlDocument
+Loading a document is simple, just create a new instance of `YamlDocument`:
+* `YamlDocument()` - An empty document
+* `YamlDocument(File)` - Load a document from a file. (If the file does not exist, no information will be loaded, but it can still be saved to that location)
+* `YamlDocument(InputStream)` - Load from an `InputStream`, Useful for remote files
+* `YamlDocument(String source)` - Load from raw YAML source
+* `YamlDocument(Map<String, Object>)` - Load raw values into the document
+
+### YAML Document Options
+There are a few options you can set for a document, each of which defines a certain behavior:
+
+|    Variable    | Description | Default |
+|----------------|-------------|---------|
+| `saveDefaults` | Whether the document should save defaults from `get*(String path, ... def)` methods | `true` |
+|  `saveOnSet`   | Whether the document should be saved every time a value is set | `true` |
+| `trueSynonyms` | Strings that are synonyms for true. If the value of a node is a String a matches any of the synonyms, the `getBoolean` or `asBoolean()` method will return true | `{}` |
+
 //TODO: explanation of features + code
