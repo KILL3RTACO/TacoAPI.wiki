@@ -60,7 +60,7 @@ Loading a document is simple, just create a new instance of `YamlDocument`:
 * `YamlDocument()` - An empty document
 * `YamlDocument(File)` - Load a document from a file. (If the file does not exist, no information will be loaded, but it can still be saved to that location)
 * `YamlDocument(InputStream)` - Load from an `InputStream`, Useful for remote files
-* `YamlDocument(String source)` - Load from raw YAML source
+* `YamlDocument(String)` - Load from raw YAML source
 * `YamlDocument(Map<String, Object>)` - Load raw values into the document
 
 ### YAML Document Options
@@ -71,5 +71,21 @@ There are a few options you can set for a document, each of which defines a cert
 | `saveDefaults` | Whether the document should save defaults from `get*(String path, ... def)` methods | `true` |
 |  `saveOnSet`   | Whether the document should be saved every time a value is set | `true` |
 | `trueSynonyms` | Strings that are synonyms for true. If the value of a node is a String a matches any of the synonyms, the `getBoolean` or `asBoolean()` method will return true | `{}` |
+
+You can edit these options with either of the two following methods:
+
+Method 1:
+```java
+YamlDocument doc = new YamlDocument();
+doc.options().saveDefaults = false;
+``
+
+Method 2:
+```java
+YamlDocument doc = new YamlDocument();
+YamlDocumentOptions options = new YamlDocumentOptions();
+options.saveDefaults = false;
+doc.setOptions(options);
+```
 
 //TODO: explanation of features + code
