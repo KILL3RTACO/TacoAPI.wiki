@@ -139,7 +139,7 @@ rooster_teeth:
 # etc, etc
 ```
 
-Because collections aren't just lists, we need some way to determine the location of the nodes within the collection. This done by using a `$` to determine the index in the list. For instance, the value at `rooster_teeth.divisions.$0.name` is `RT Podcast`.
+Because collections aren't just lists, we need some way to determine the location of the nodes within the collection. This done by using a `$` to determine the index in the list. For instance, the value at `rooster_teeth.divisions$0.name` is `RT Podcast`.
 
 **Note**: *You cannot get the value of node within a collection using the `$` selector via getNode(). You should also refrain from naming a node to have a dollar sign to prevent confusion*
 
