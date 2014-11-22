@@ -3,6 +3,7 @@ TacoAPI includes a YAML Schema Validator. Schemas are similar to [Kwalify](http:
 # Schemas
 
 There are numerous types that the validator can validate:
+
 |    Java Type    | Type ID | Description |
 |-----------------|---------|-------------|
 | java.lang.String|   str   | Represents a string |
