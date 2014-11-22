@@ -6,10 +6,10 @@ There are numerous types that the validator can validate:
 
 |    Java Type    | Type ID | Description |
 |-----------------|---------|-------------|
-| java.lang.String|   str   | Represents a string |
-| java.lang.Integer or java.lang.Double | num | Represents a number|
-| java.util.List | list | Represents a generic list of items (without nested nodes) |
-| java.util.List<String> | list/str | Represents a list of Strings |
-| java.util.List<Double> | list/num | Represents a list of numbers/doubles |
-| com.kill3rtaco.api.config.yml.YamlNodeContainer | map | Represents a list of nodes and their values
-| com.kill3rtaco.api.config.yml.YamlCollection | collection | Represents a `YamlCollection` |
+| `java.lang.String` |   `str`   | Represents a string |
+| `java.lang.Integer` or `java.lang.Double` | `num` | Represents a number|
+| `java.util.List` | list | Represents a generic list of items (without nested nodes) |
+| `java.util.List<String>` | `list/str` | Represents a list of Strings |
+| `java.util.List<Double>` | `list/num` | Represents a list of numbers/doubles |
+| `com.kill3rtaco.api.config.yml.YamlNodeContainer` | `map` | Represents a list of nodes and their values
+| `com.kill3rtaco.api.config.yml.YamlCollection` | `collection` | Represents a `YamlCollection` |
