@@ -1,7 +1,3 @@
-Welcome to the TacoAPI wiki!
-
-Please note that while there isn't any code available in the repository at the moment, you can still view the wiki for examples on how the code will be used.
-
 #Features
 Some notable features of TacoAPI include (but are not limited to):
 * [Command Handling](Command-Handling)
