@@ -74,7 +74,7 @@ JSON:
 ```json 
 {
   "replace me": false,
-  "add to me": ["bleep", "bloop"]
+  "add to me": ["bleep", "bloop"],
   "dont extend me": {
     "rawr": "<3"
   },
