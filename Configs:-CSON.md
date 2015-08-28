@@ -86,7 +86,7 @@ JSON:
 ```
 
 #Comments
-When the parser comes across a comment, the line(s) are ignored.
+When the parser comes across a comment, the line(s) are ignored. Line comments are lines that start with '#' while block are started (and ended) with '###'.
 
 CSON:
 ```coffee
